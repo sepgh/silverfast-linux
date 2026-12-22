@@ -60,6 +60,20 @@ def run(cmd, timeout=20):
         return f"(unavailable: {e.__class__.__name__})"
 
 
+def sane_scanners(output):
+    """The scanners in `scanimage -L` output. Backends may print other data
+    around the device lines; network devices and cameras are left out."""
+    if output.startswith("(unavailable"):
+        return output
+    devices = re.findall(r"device `[^'\n]+' is an? [^\n]*", output)
+    other = re.compile(r"device `(escl|airscan|net|v4l):|:net:|/net/|://|bjnp|\b\d{1,3}(\.\d{1,3}){3}\b")
+    kept = [d for d in devices if not other.search(d)]
+    lines = kept or ["no scanners found"]
+    if len(devices) > len(kept):
+        lines.append(f"({len(devices) - len(kept)} network or camera devices not shown)")
+    return "\n".join(lines)
+
+
 def read(path, default=""):
     try:
         with open(path) as f:
@@ -415,7 +429,7 @@ def main():
 
     out.append("## SANE\n")
     if shutil.which("scanimage"):
-        out.append(code(run(["scanimage", "-L"], timeout=30)))
+        out.append(code(sane_scanners(run(["scanimage", "-L"], timeout=30))))
     else:
         out.append("scanimage not installed.\n")
 
