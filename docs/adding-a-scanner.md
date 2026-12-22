@@ -115,7 +115,7 @@ fill in the form and attach the report file.
 | System | `/etc/os-release`, kernel, glibc, `wine --version`, libusb | Reproducing problems; Wine Staging vs. mainline changes the transport |
 | USB devices | sysfs (`/sys/bus/usb/devices`) | Finding the scanner; serial numbers are never read |
 | Scanner | sysfs | USB ID, speed, interface class, bulk endpoints and packet size the helper must use, kernel driver in the way, whether your user can open it |
-| SANE | `scanimage -L` | Whether a Linux driver exists, which hints at the protocol |
+| SANE | `scanimage -L`, without network devices and cameras | Whether a Linux driver exists, which hints at the protocol |
 | Windows driver | the driver package | INF entry for this exact USB ID: model name, `Needs = STI.USBSection` (standard USB scanner stack), `DeviceType`/`DeviceSubType`/`Capabilities`, `DeviceData` with `ExtCmdModule` (protocol interpreter) and `ExtBinModule` (firmware), and the files it installs with their CPU architecture |
 | doctor | `silverfast-linux doctor` | State of the installation |
 | Draft catalog entry | the driver package | The scanner as a `models/*.json` file, with every SHA-256 filled in |

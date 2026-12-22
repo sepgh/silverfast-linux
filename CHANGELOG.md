@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.2 — 2026-12-22
+
+### Changed
+- The Epson Perfection 4870 Photo is now `supported`: prescans and full
+  transparency scans confirmed by its owner (#10). It is installed by default.
+- `install` registers connected scanners first, so `run` prefers them when no
+  scanner is switched on yet.
+
+### Fixed
+- The SANE section of reports lists only scanners: no stray binary data
+  printed by SANE backends, and no network devices or cameras (#10).
+
 ## 0.3.1 — 2026-12-22
 
 ### Added

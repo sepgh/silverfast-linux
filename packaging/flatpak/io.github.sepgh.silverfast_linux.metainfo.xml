@@ -35,6 +35,11 @@
     <category>Scanning</category>
   </categories>
   <releases>
+    <release version="0.3.2" date="2026-12-22">
+      <description>
+        <p>The Epson Perfection 4870 Photo is now supported; scanner reports leave out network devices.</p>
+      </description>
+    </release>
     <release version="0.3.1" date="2026-12-22">
       <description>
         <p>Experimental catalog entry for the Epson Perfection 4870 Photo; scanner reports no longer crash on unusual tool output.</p>

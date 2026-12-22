@@ -3,8 +3,8 @@
   "name": "EPSON Perfection 4870",
   "vendor": "EPSON",
   "usb": "04b8:0128",
-  "status": "experimental",
-  "tested": "Generated from Epson's Windows driver; not yet tested with this scanner",
+  "status": "supported",
+  "tested": "Garuda Linux, Wine 11.23: reflective and transparency prescans, 1200 dpi 64-bit HDRi batch scan with infrared (v0.3.1, issue #10)",
   "driver": {
     "url": "https://ftp.epson.com/drivers/epson12180.exe",
     "sha256": "a680e4970556fd81597fee71fdff567e4fee36baae59a6f4939b48f320a8eb4a",

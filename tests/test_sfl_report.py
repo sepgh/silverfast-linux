@@ -113,5 +113,23 @@ class RunTests(unittest.TestCase):
         self.assertEqual(report.run(["printf", r"a\213b"]), "a\ufffdb")
 
 
+class SaneTests(unittest.TestCase):
+    def test_keeps_scanners_and_drops_noise_and_network_devices(self):
+        # Shape of the output in issue #10: the escl backend printed a raw
+        # gzip response, directly followed by the first device line.
+        raw = "\ufffd\b\0\0\ufffdO\n*\ufffdYHdB  device `v4l:/dev/video0' is a Noname Webcam virtual device\n" \
+              "device `escl:https://192.0.2.23:443' is a HP ENVY [ABC123] SSL platen scanner\n" \
+              "device `epson2:libusb:006:004' is a Epson GT-X700 flatbed scanner\n" \
+              "device `epson2:net:192.0.2.24' is a Epson Network flatbed scanner\n" \
+              "device `airscan:e0:HP ENVY [ABC123]' is a eSCL HP ENVY [ABC123] ip=192.0.2.23"
+        self.assertEqual(report.sane_scanners(raw),
+                         "device `epson2:libusb:006:004' is a Epson GT-X700 flatbed scanner\n"
+                         "(4 network or camera devices not shown)")
+
+    def test_reports_failures_and_empty_results(self):
+        self.assertEqual(report.sane_scanners("(unavailable: TimeoutExpired)"), "(unavailable: TimeoutExpired)")
+        self.assertEqual(report.sane_scanners("No scanners were identified."), "no scanners found")
+
+
 if __name__ == "__main__":
     unittest.main()
