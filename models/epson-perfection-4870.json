@@ -1,0 +1,29 @@
+{
+  "id": "epson-perfection-4870",
+  "name": "EPSON Perfection 4870",
+  "vendor": "EPSON",
+  "usb": "04b8:0128",
+  "status": "experimental",
+  "tested": "Generated from Epson's Windows driver; not yet tested with this scanner",
+  "driver": {
+    "url": "https://ftp.epson.com/drivers/epson12180.exe",
+    "sha256": "a680e4970556fd81597fee71fdff567e4fee36baae59a6f4939b48f320a8eb4a",
+    "info": "epson12180.exe, 12/21/2006,3.0.4.0",
+    "files": {}
+  },
+  "registry": {
+    "inf": "es34n.inf",
+    "install_section": "USB.ES34XP.x64",
+    "device_type": 1,
+    "device_subtype": 1,
+    "capabilities": 19,
+    "device_data": {
+      "TwainDS": "EPSON Perfection 4870",
+      "Model": "EPSON Perfection 4870",
+      "NumButtons": "1,1",
+      "HOptRes": "4800,1",
+      "VOptRes": "4800,1",
+      "ModelCode": "ES0034"
+    }
+  }
+}

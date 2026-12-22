@@ -107,5 +107,11 @@ EPSON=M,NTamd64.6.0
             self.assertEqual(model["registry"]["device_data"]["ModelCode"], "ES0999")
 
 
+class RunTests(unittest.TestCase):
+    def test_output_that_is_not_utf8_does_not_crash(self):
+        # scanimage -L printed such bytes on a reporter's system (issue #10)
+        self.assertEqual(report.run(["printf", r"a\213b"]), "a\ufffdb")
+
+
 if __name__ == "__main__":
     unittest.main()
