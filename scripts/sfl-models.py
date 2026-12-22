@@ -10,7 +10,7 @@ usage: sfl-models.py [--models DIR] <command> ...
   validate                      check every model file
   connected                     ids of catalog models plugged in right now
   select [ID ...]               models to install: the given ids, else every
-                                "supported" model plus connected ones
+                                "supported" model plus connected ones; connected ones first
   field MODEL KEY[.KEY...]      print one value (MODEL: id or path to a .json)
   registry MODEL SLOT           Windows registry (.reg) text for the scanner
   udev                          udev rules granting access to all catalog scanners
@@ -36,6 +36,7 @@ import urllib.request
 
 IMAGE_CLASS = "{6BDD1FC6-810F-11D0-BEC7-08002BE2092F}"
 MS_CATALOG = "https://www.catalog.update.microsoft.com"
+REFERENCE_MODEL = "epson-perfection-v600"
 STATUSES = ("supported", "experimental")
 USB_RE = re.compile(r"^[0-9a-f]{4}:[0-9a-f]{4}$")
 SHA_RE = re.compile(r"^[0-9a-f]{64}$")
@@ -327,7 +328,10 @@ def main(argv):
             print("\n".join(find(models, a)["id"] for a in args))
         else:
             here = connected_ids()
-            print("\n".join(m["id"] for m in models if m["status"] == "supported" or m["usb"] in here))
+            chosen = [m for m in models if m["status"] == "supported" or m["usb"] in here]
+            # `run` uses the first installed scanner when none is connected yet.
+            chosen.sort(key=lambda m: (m["usb"] not in here, m["id"] != REFERENCE_MODEL))
+            print("\n".join(m["id"] for m in chosen))
         return 0
 
     if cmd == "field" and len(args) == 2:

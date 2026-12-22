@@ -92,8 +92,8 @@ way.
 2. **Generic firmware handling** — the upload sequence is shared by Epson's
    firmware-loading models (same WIA driver code); verify on a second model.
 3. **Native ESC/I models** (no interpreter, no firmware, e.g. V800/V850, V550)
-   — need only the registry entry and the helper; test that SilverFast picks
-   its non-interpreter scanner class.
+   — need only the registry entry and the helper. Confirmed with the
+   Perfection 4870 (0.3.1); the other entries still need testers.
 4. **Multiple scanners at once** — one helper per device or device selection in
    the protocol (`HELLO` with VID/PID); `sti.dll` enumerates several class
    keys already.

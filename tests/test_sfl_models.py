@@ -80,11 +80,14 @@ class SelectionTests(unittest.TestCase):
 
     def test_select_defaults_to_supported_and_connected(self):
         extra = dict(copy.deepcopy(V600), id="test-experimental", usb="1234:5678", status="experimental")
-        cat = CATALOG + [extra]
+        # Sorts before the V600, as the Perfection 4870 does.
+        second = dict(copy.deepcopy(V600), id="a-supported", usb="1234:0001", status="supported")
+        cat = [second, V600, extra]
         with mock.patch.object(models, "load_all", return_value=cat), \
              mock.patch.object(models, "models_dir", return_value="x"):
-            for connected, expected in ((set(), ["epson-perfection-v600"]),
-                                        ({"1234:5678"}, ["epson-perfection-v600", "test-experimental"])):
+            for connected, expected in ((set(), ["epson-perfection-v600", "a-supported"]),
+                                        ({"1234:0001"}, ["a-supported", "epson-perfection-v600"]),
+                                        ({"1234:5678"}, ["test-experimental", "epson-perfection-v600", "a-supported"])):
                 with mock.patch.object(models, "connected_ids", return_value=connected), \
                      mock.patch("builtins.print") as out:
                     models.main(["select"])
