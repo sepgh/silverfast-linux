@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.1 — 2026-12-22
+
+### Added
+- Experimental catalog entry for the Epson Perfection 4870 Photo (`04b8:0128`),
+  generated from Epson's Windows driver (#10).
+
+### Fixed
+- `report` and `try-scanner` no longer crash when a tool such as `scanimage`
+  prints text that is not valid UTF-8 (#10).
+
 ## 0.3.0 — 2026-10-30
 
 ### Added
