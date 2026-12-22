@@ -54,7 +54,7 @@ def redact(text):
 
 def run(cmd, timeout=20):
     try:
-        out = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+        out = subprocess.run(cmd, capture_output=True, text=True, errors="replace", timeout=timeout)
         return (out.stdout + out.stderr).strip()
     except (OSError, subprocess.TimeoutExpired) as e:
         return f"(unavailable: {e.__class__.__name__})"
