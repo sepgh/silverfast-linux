@@ -1,6 +1,6 @@
 # Maintainer: sepgh <13250403+sepgh@users.noreply.github.com>
 pkgname=silverfast-linux-bin
-pkgver=0.3.1
+pkgver=0.3.2
 pkgrel=1
 pkgdesc="Run SilverFast 9 (Windows) with USB scanners on Linux through Wine (unofficial, prebuilt)"
 arch=('x86_64')
@@ -12,7 +12,7 @@ provides=('silverfast-linux')
 conflicts=('silverfast-linux')
 options=('!debug')
 source=("$url/releases/download/v$pkgver/silverfast-linux-$pkgver-x86_64.tar.gz")
-sha256sums=('69291affb411ed1920a4b44772fa586d69a45180b527107624def66bdb1e31e3')
+sha256sums=('2cf03cc90c33edee06bb8678b01f7488d04516406aee874fb44c0765bd08f48d')
 
 package() {
   cd "silverfast-linux-$pkgver-x86_64"

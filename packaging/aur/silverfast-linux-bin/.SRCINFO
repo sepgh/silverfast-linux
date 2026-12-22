@@ -1,6 +1,6 @@
 pkgbase = silverfast-linux-bin
 	pkgdesc = Run SilverFast 9 (Windows) with USB scanners on Linux through Wine (unofficial, prebuilt)
-	pkgver = 0.3.1
+	pkgver = 0.3.2
 	pkgrel = 1
 	url = https://github.com/sepgh/silverfast-linux
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = silverfast-linux-bin
 	provides = silverfast-linux
 	conflicts = silverfast-linux
 	options = !debug
-	source = https://github.com/sepgh/silverfast-linux/releases/download/v0.3.1/silverfast-linux-0.3.1-x86_64.tar.gz
-	sha256sums = 69291affb411ed1920a4b44772fa586d69a45180b527107624def66bdb1e31e3
+	source = https://github.com/sepgh/silverfast-linux/releases/download/v0.3.2/silverfast-linux-0.3.2-x86_64.tar.gz
+	sha256sums = 2cf03cc90c33edee06bb8678b01f7488d04516406aee874fb44c0765bd08f48d
 
 pkgname = silverfast-linux-bin

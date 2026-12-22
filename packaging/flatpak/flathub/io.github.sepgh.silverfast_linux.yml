@@ -39,8 +39,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/sepgh/silverfast-linux.git
-        tag: v0.3.1
-        commit: 583f1e5c219db0f2a48fcc69f94763a745f7a6da
+        tag: v0.3.2
+        commit: ca7355bf3d81b62ee8ba50a0be423d2b24822b8f
         x-checker-data:
           type: git
           tag-pattern: ^v([\d.]+)$
