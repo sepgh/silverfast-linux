@@ -52,11 +52,11 @@ developed and tested on it, and it works end to end.
 | Scanner | USB ID | Status |
 |---|---|---|
 | Epson Perfection V600 | `04b8:013a` | **supported** — reference scanner |
+| Epson Perfection 4870 Photo | `04b8:0128` | **supported** |
 | Epson Expression 13000XL | `04b8:018e` | experimental |
 | Epson Expression 1640XL | `04b8:0109` | experimental |
 | Epson Expression 1680 | `04b8:010e` | experimental |
 | Epson Perfection 4490 | `04b8:0119` | experimental |
-| Epson Perfection 4870 Photo | `04b8:0128` | experimental |
 | Epson Perfection V10/V100 | `04b8:012d` | experimental |
 | Epson Perfection V200 | `04b8:012e` | experimental |
 | Epson Perfection V30/V300 | `04b8:0131` | experimental |
@@ -91,10 +91,10 @@ connected. If you own one, please try it and report back — see
 with glibc 2.34 or newer (Ubuntu 22.04, Debian 12, Fedora 35 and later):
 
 ```sh
-curl -LO https://github.com/sepgh/silverfast-linux/releases/download/v0.3.1/silverfast-linux-0.3.1-x86_64.tar.gz
-curl -LO https://github.com/sepgh/silverfast-linux/releases/download/v0.3.1/SHA256SUMS
+curl -LO https://github.com/sepgh/silverfast-linux/releases/download/v0.3.2/silverfast-linux-0.3.2-x86_64.tar.gz
+curl -LO https://github.com/sepgh/silverfast-linux/releases/download/v0.3.2/SHA256SUMS
 sha256sum -c SHA256SUMS
-tar -xzf silverfast-linux-0.3.1-x86_64.tar.gz -C ~/.local --strip-components=1
+tar -xzf silverfast-linux-0.3.2-x86_64.tar.gz -C ~/.local --strip-components=1
 ```
 
 Upgrading from an earlier release: extract the new tarball the same way, then
