@@ -56,6 +56,7 @@ developed and tested on it, and it works end to end.
 | Epson Expression 1640XL | `04b8:0109` | experimental |
 | Epson Expression 1680 | `04b8:010e` | experimental |
 | Epson Perfection 4490 | `04b8:0119` | experimental |
+| Epson Perfection 4870 Photo | `04b8:0128` | experimental |
 | Epson Perfection V10/V100 | `04b8:012d` | experimental |
 | Epson Perfection V200 | `04b8:012e` | experimental |
 | Epson Perfection V30/V300 | `04b8:0131` | experimental |
