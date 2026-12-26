@@ -52,7 +52,7 @@ developed and tested on it, and it works end to end.
 | Scanner | USB ID | Status |
 |---|---|---|
 | Epson Perfection V600 | `04b8:013a` | **supported** — reference scanner |
-| Epson Perfection 4870 Photo | `04b8:0128` | **supported** |
+| Epson Perfection 4870 Photo | `04b8:0128` | **supported** — confirmed by its owner in [#10](https://github.com/sepgh/silverfast-linux/issues/10) |
 | Epson Expression 13000XL | `04b8:018e` | experimental |
 | Epson Expression 1640XL | `04b8:0109` | experimental |
 | Epson Expression 1680 | `04b8:010e` | experimental |
